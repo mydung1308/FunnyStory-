@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>VIEW_REPORT</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            body {
+                font-family: Arial, sans-serif; /* Chọn font cho toàn bộ trang */
+                margin: 20px; /* Thêm khoảng cách xung quanh nội dung */
+                background-color: #f0f8ff; /* Màu nền nhẹ */
+            }
+            h1 {
+                text-align: center; /* Căn giữa tiêu đề */
+                color: #0056b3; /* Màu chữ cho tiêu đề */
+                font-size: 40px;
+            }
+            .report-table {
+                width: 100%; /* Chiều rộng của bảng */
+                border-collapse: collapse; /* Hợp nhất các đường viền */
+                margin-top: 20px; /* Khoảng cách phía trên bảng */
+                background-color: #fff; /* Màu nền cho bảng */
+            }
+            .report-table th, .report-table td {
+                border: 1px solid #ddd; /* Đường viền cho bảng */
+                padding: 10px; /* Khoảng cách bên trong ô */
+                text-align: left; /* Căn trái cho nội dung ô */
+            }
+            .report-table th {
+                background-color: #f2f2f2; /* Màu nền cho tiêu đề cột */
+            }
+
+            strong{
+                color: #007BFF;
+
+            }
+            a {
+                color: red; /* Màu chữ cho liên kết */
+                text-decoration: none; /* Bỏ gạch chân cho liên kết */
+            }
+            a:hover {
+                text-decoration: none; /* Gạch chân liên kết khi hover */
+            }
+            .btn {
+                display: inline-block; /* Đặt nút thành inline-block */
+                padding: 10px 15px; /* Thêm padding cho nút */
+                margin-top: 20px; /* Thêm khoảng cách phía trên nút */
+                background-color: #007BFF; /* Màu nền cho nút */
+                color: #fff; /* Màu chữ cho nút */
+                text-align: center; /* Căn giữa chữ trong nút */
+                border: none; /* Không có đường viền */
+                border-radius: 5px; /* Bo góc cho nút */
+                cursor: pointer; /* Hiển thị con trỏ khi hover */
+                text-decoration: none; /* Bỏ gạch chân */
+            }
+            .btn:hover {
+                background-color: #0056b3; /* Màu nền khi hover */
+            }
+            
+        </style>
+    </head>
+    <body>
+        
+        
+        <h1 style="color: #0056b3;">Thông tin báo cáo đã nộp</h1>
+
+        {% for evaluation in evaluations %}
+            <table class="report-table">
+                <tbody>
+                    {% for registration in evaluation.topic_code.studentregistration_set.all %}
+                        <tr>
+                            <td><strong>Tên đề tài nghiên cứu khoa học:</strong></td>
+                            <td>{{ evaluation.topic_code.topic_name }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mã đề tài:</strong></td>
+                            <td>{{ evaluation.topic_code.topic_code }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tên sinh viên nộp báo cáo:</strong></td>
+                            <td>{{ registration.student_code.student_name }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mã sinh viên:</strong></td>
+                            <td>{{ registration.student_code.student_code }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mã lớp:</strong></td>
+                            <td>{{ registration.student_code.class_code }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Email sinh viên:</strong></td>
+                            <td>{{ registration.student_code.user.email }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Số điện thoại:</strong></td>
+                            <td>{{ registration.student_code.student_phone_number }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kinh phí thực hiện:</strong></td>
+                            <td>{{ evaluation.cost }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ngày nộp báo cáo:</strong></td>
+                            <td>{{ evaluation.student_submission_date }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tài liệu:</strong></td>
+                            <td><a href="{{ evaluation.submission_file.url }}">Tải về</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <hr> <!-- Dòng ngăn cách giữa các báo cáo -->
+        {% empty %}
+            <p>Không có báo cáo nào được nộp.</p>
+        {% endfor %}
+
+        <a href="{% url 'students:students' %}" style="text-decoration: none; display: inline-block; padding: 10px 20px; background-color: #007BFF; color: white; border-radius: 5px;">Quay lại trang chủ</a>
+    </body>
+</html>

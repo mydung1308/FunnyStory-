@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Lecturers</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+        <style>
+            /* Định dạng cho container của kết quả tìm kiếm */
+            .search-results-container {
+                max-width: 800px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                font-size: 17px;
+                font-family: Arial, sans-serif; /* Chọn font cho trang */
+            }
+    
+            /* Định dạng cho tiêu đề */
+            .search-title {
+                color: #007bff; /* Màu xanh */
+                text-align: center;
+                font-size: 40px;
+                margin-bottom: 20px;
+            }
+    
+            /* Định dạng cho danh sách đề tài và sinh viên */
+            .topic-list {
+                list-style-type: none;
+                padding: 0;
+            }
+    
+            .topic-item {
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 1px solid #ddd;
+            }
+    
+            /* Định dạng cho danh sách sinh viên đăng ký */
+            .student-list {
+                list-style-type: none;
+                padding-left: 20px;
+                margin-top: 10px;
+            }
+    
+            .student-item {
+                padding: 8px;
+                background-color: #f9f9f9;
+                margin-bottom: 10px;
+                border-radius: 4px;
+            }
+    
+            /* Định dạng cho các liên kết */
+            a {
+                color: #007bff;
+                text-decoration: none;
+            }
+    
+            a:hover {
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body style="background-color: #f0f8ff;">
+            <div class="search-results-container">
+                <h2 class="search-title">Kết quả tìm kiếm</h2>
+        
+                {% if topics %}
+                    <ul class="topic-list">
+                        {% for topic in topics %}
+                            <li class="topic-item">
+                                <p><strong>Mã và Tên Đề tài:</strong> {{ topic.topic_code }}</p>
+                                <p><strong>Tên Đề tài:</strong> {{ topic.topic_name }}</p>
+                                <p><strong>Mã Giảng viên:</strong> {{ topic.lecturer_code }}</p>
+                                <p><strong>Tên Giảng viên:</strong> {{ topic.lecturer_code.lecturer_name }}</p>
+                                <p><strong>Ngày tạo:</strong> {{ topic.created_date }}</p>
+                                <p><strong>Ngày bắt đầu:</strong> {{ topic.start_date }}</p>
+                                <p><strong>Ngày kết thúc:</strong> {{ topic.end_date }}</p>
+                                <p><strong>Số lượng sinh viên tham gia:</strong> {{ topic.student_limit }}</p>
+                                <p><strong>Đề cương:</strong> <a href="{{ topic.outline_file.url }}">Tải về</a></p>
+                                <p><strong>Sinh viên đã đăng ký:</strong></p>
+                                <ul class="student-list">
+                                    {% for registration in topic.studentregistration_set.all %}
+                                        <li class="student-item">
+                                            <p>Tên Sinh viên: {{ registration.student_code.student_name }}</p>
+                                            <p>Mã số sinh viên: {{ registration.student_code.student_code }}</p>
+                                            <p>Email: {{ registration.student_code.student_email }}</p>
+                                            <p>Số điện thoại: {{ registration.student_code.student_phone_number }}</p>
+                                        </li>
+                                    {% empty %}
+                                        <li>Chưa có sinh viên nào đăng ký</li>
+                                    {% endfor %}
+                                </ul>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Không tìm thấy đề tài nào.</p>
+                {% endif %}
+            </div>
+    </body>
+</html>

@@ -1,0 +1,98 @@
+<!-- students/templates/students/view_report_results.html -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả Báo cáo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0056b3; /* Thay đổi màu sắc tiêu đề */
+            font-size:40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007BFF; /* Màu nền của tiêu đề bảng */
+            color: white; /* Màu chữ tiêu đề bảng */
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        a {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 15px;
+            background-color: #007BFF; /* Màu nền của nút */
+            color: white; /* Màu chữ của nút */
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background-color: #0056b3; /* Màu nền khi di chuột lên nút */
+        }
+    </style>
+</head>
+<body>
+    <h1>Kết quả Báo cáo đề tài Nghiên cứu Khoa học</h1>
+
+    {% if evaluations %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Tên đề tài</th>
+                    <th>Mã đề tài</th>
+                    <th>Ngày nộp báo cáo</th>
+                    <th>Ngày giảng viên chấm điểm</th>
+                    <th>Điểm số</th>
+                    <th>Đánh giá</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for evaluation in evaluations %}
+                <tr>
+                    <td>{{ evaluation.topic_code.topic_name }}</td>
+                    <td>{{ evaluation.topic_code.topic_code }}</td>
+                    <td>{{ evaluation.student_submission_date }}</td>
+                    <td>{{ evaluation.lecturer_grade_submission }}</td>
+                    <td>{{ evaluation.grade }}</td>
+                    <td>{{ evaluation.comments }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Không có kết quả nào được chấm điểm.</p>
+    {% endif %}
+
+    <a href="{% url 'students:students' %}">Quay lại trang chủ</a>
+</body>
+</html>

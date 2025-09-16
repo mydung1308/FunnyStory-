@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Nộp báo cáo đề tài nghiên cứu khoa học</title>
+    <link rel="" href="">
+    <style>
+        /* Đặt nền cho toàn bộ trang */
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+        }
+        
+        
+        /* Căn giữa form và giới hạn kích thước */
+        .form-container {
+            width: 50%;
+            margin: 50px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Định dạng cho các thẻ <h1> */
+        .form-container h1 {
+            text-align: center;
+            color: #0056b3;
+            font-size: 27px;
+        }
+        
+        /* Định dạng các trường nhập liệu */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        /* Định dạng các label */
+        label {
+            color: #007bff; /* Màu xanh cho label */
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        /* Định dạng các input, select và file */
+        input[type="text"], input[type="email"], input[type="number"], input[type="file"], select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        /* Định dạng cho button "Nộp báo cáo" */
+        button[type="submit"] {
+            background-color: #007bff; /* Màu xanh */
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            max-width: 200px; /* Giới hạn chiều rộng tối đa của nút */
+            display: block; /* Đảm bảo nút là một block element */
+            margin: 0 auto; /* Căn giữa nút */
+            
+        }
+        
+        button[type="submit"]:hover {
+            background-color: #0056b3; /* Màu xanh đậm khi hover */
+        }
+        
+        /* Định dạng cho nút "Quay về" */
+        .back-btn {
+            display: inline-block;
+            background-color: #e2e6ea; /* Màu xám */
+            color: #333;
+            padding: 10px 15px;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 15px;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background-color: #a9a9a9; /* Màu xám đậm khi hover */
+        }
+        
+        
+        
+    </style>
+
+</head>
+<body style="background-color: #f0f8ff;">
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}  
+
+
+    <div class="form-container">
+        <h1>Thông tin báo cáo đề tài nghiên cứu khoa học</h1>
+        
+        <form action="{% url 'students:submit_report' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.topic_code.id_for_label }}">Mã đề tài</label>
+                {{ form.topic_code }}
+            </div>
+            
+            
+            <div class="form-group">
+                <label for="{{ form.cost.id_for_label }}">Chi phí dự án</label>
+                {{ form.cost }}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.student_name.id_for_label }}">Tên sinh viên</label>
+                {{ form.student_name }}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.student_code.id_for_label }}">Mã sinh viên</label>
+                {{ form.student_code }}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.class_code.id_for_label }}">Mã lớp</label>
+                {{ form.class_code }}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.student_email.id_for_label }}">Email sinh viên</label>
+                {{ form.student_email }}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.student_phone_number.id_for_label }}">Số điện thoại sinh viên</label>
+                {{ form.student_phone_number }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.submission_file.id_for_label }}">Tệp báo cáo</label>
+                {{ form.submission_file }}
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Nộp báo cáo</button>
+            </div>
+
+        </form>
+        
+        <a href="{% url 'students:students' %}" class="back-btn">Quay về trang chủ</a>
+    </div>
+    
+    
+
+</body>
+</html>

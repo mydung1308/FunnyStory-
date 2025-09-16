@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả Báo cáo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+
+        body {
+            font-family: "Roboto", serif;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 5px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+
+    </style>
+    
+
+</head>
+<body>
+{% if evaluations %}
+    <table>
+        <thead>
+            <tr>
+                <th>Mã đề tài</th>
+                <th>Tên đề tài</th>
+                <th>Mã sinh viên</th>
+                <th>Tên sinh viên</th>
+                <th>Điểm số</th>
+                <th>Đánh giá</th>
+                <th>Ngày nộp báo cáo</th>
+                <th>Kinh phí</th>
+                <th>Ngày chấm điểm</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for evaluation in evaluations %}
+                {% for registration in evaluation.topic_code.studentregistration_set.all %}
+                <tr>
+                    {% if forloop.first %}
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.topic_code.topic_code }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.topic_code.topic_name }}</td>
+                    {% endif %}
+                        <td>{{ registration.student_code.student_code }}</td>
+                        <td>{{ registration.student_code.student_name }}</td>
+                    {% if forloop.first %}
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.grade }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.comments }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.student_submission_date }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.cost }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.lecturer_grade_submission }}</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Không có báo cáo nào đã được chấm điểm.</p>
+{% endif %}
+
+
+</body>
+</html>

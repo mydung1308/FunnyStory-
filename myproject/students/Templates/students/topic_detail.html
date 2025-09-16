@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết đề tài</title>
+    <style>
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+        }
+        /* Căn giữa form và các phần tử */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 50px; /* Khoảng cách từ trên xuống */
+        }
+
+        h1{
+            text-align: center;
+            color: #0056b3; /* Màu xanh dương cho tiêu đề */
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+        
+        /* Định dạng cho form-group */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        /* Định dạng cho các label */
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: #007bff; /* Màu xanh */
+            margin-bottom: 5px;
+            font-size: 17px;
+        }
+        
+        /* Định dạng cho các đoạn văn bản (p) */
+        .form-group p {
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        /* Định dạng cho nút "Chọn đề tài" */
+        .submit-btn {
+            background-color: #007bff; /* Màu xanh */
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            margin: 20px 0; /* Khoảng cách giữa nút và các phần tử khác */
+        }
+        
+        .submit-btn:hover {
+            background-color: #0056b3; /* Màu xanh đậm khi hover */
+        }
+        
+        /* Định dạng cho nút "Quay về trang chủ" */
+        .back-btn {
+            display: inline-block;
+            position: left;
+            top: 10px;
+            left: 20px;
+            text-decoration: none;
+            color: #6c757d; /* Màu xám */
+            background-color: #f8f9fa;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid #dcdcdc;
+            font-size: 14px;
+        }
+        
+        .back-btn:hover {
+            background-color: #e2e6ea;
+            color: #343a40;
+        }
+
+        a{
+            color: red;
+            text-decoration:none;
+        }
+        
+        
+    </style>
+
+</head>
+<body style="background-color: #f0f8ff;">
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    
+    <div class="form-container">
+
+    <form action="{% url 'students:register_for_topic' topic.topic_code %}" method="post">
+        {% csrf_token %}
+
+        <h1>{{ topic.topic_name }}</h1>
+
+        <div class="form-group">
+            <label for="lecturer_name">Giảng viên:</label>
+            <p id="lecturer_name"><strong>{{ topic.lecturer_code.lecturer_name }}</strong></p>
+        </div>
+
+        <div class="form-group">
+            <label for="topic_code">Mã đề tài:</label>
+            <p id="topic_code">{{ topic.topic_code }}</p>
+        </div>
+
+        <div class="form-group">
+            <label for="department_name">Bộ môn:</label>
+            <p id="department_name">{{ topic.lecturer_code.department_name }}</p>
+        </div>
+
+        <div class="form-group">
+            <label for="start_date">Ngày bắt đầu:</label>
+            <p id="start_date">{{ topic.start_date }}</p>
+        </div>
+
+        <div class="form-group">
+            <label for="end_date">Ngày kết thúc:</label>
+            <p id="end_date">{{ topic.end_date }}</p>
+        </div>
+
+        <div class="form-group">
+            <label for="student_limit">Số lượng sinh viên:</label>
+            <p id="student_limit">{{ topic.student_limit }}</p>
+        </div>
+
+        <div class="form-group">
+            <label for="outline_file">Đề cương:</label>
+            <p><a href="{{ topic.outline_file.url }}" id="outline_file">Tải xuống</a></p>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="submit-btn">Chọn đề tài</button>
+        </div>
+
+
+        <a href="{% url 'students:students' %}" class="back-btn">Quay về trang chủ</a>
+
+        
+    </form>
+
+    </div>
+   
+</body>
+</html>

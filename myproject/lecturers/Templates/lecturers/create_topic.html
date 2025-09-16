@@ -1,0 +1,119 @@
+<!-- lecturers/templates/lecturers/create_topic.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Research Topic</title>
+    <link rel="" href="">  <!-- Đường dẫn đến file CSS nếu có -->
+    <style>
+        /* Cấu trúc chung */
+        body {
+            background-color: #f0f8ff; /* Màu nền ngoài form */
+            font-family: Arial, sans-serif; /* Chọn font cho trang */
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto; /* Tạo khoảng cách từ trên xuống */
+            padding: 20px;
+            background-color: #ffffff; /* Màu nền trắng cho form */
+            border-radius: 8px;
+             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Tạo hiệu ứng bóng mờ */
+        }
+
+        h1 {
+            text-align: center;
+            color: #0056b3; /* Màu xanh dương cho tiêu đề */
+            margin-bottom: 20px;
+            font-size:40px;
+        }
+
+        /* Thiết lập cho các input và label */
+        .form-group {
+            margin-bottom: 20px; /* Khoảng cách giữa các phần tử */
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #007bff; /* Màu xanh dương cho label */
+            margin-bottom: 8px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px; /* Tạo khoảng cách từ các trường nhập liệu */
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #004085; /* Màu khi hover */
+        }
+
+        /* Liên kết quay lại trang chủ */
+        a.btn-secondary {
+            display: inline-block;
+            margin-top: 15px; /* Khoảng cách từ button */
+            font-size: 14px;
+            color: #6c757d; /* Màu xám nhạt */
+            text-decoration: none;
+            padding: 8px 12px;
+            background-color: #f8f9fa; /* Nền xám sáng */
+            border-radius: 4px;
+             border: 1px solid #ddd;
+    }
+
+        a.btn-secondary:hover {
+            background-color: #e2e6ea; /* Màu khi hover */
+    }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TẠO ĐỀ TÀI NGHIÊN CỨU </h1>
+        <form action="{% url 'lecturers:create_research_topic' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+
+            <div class="form-group">
+                <label for="topic_name">Tên đề tài:</label>
+                {{ form.topic_name }}
+            </div>
+
+
+            <div class="form-group">
+                <label for="student_limit">Số lượng học sinh tham gia nghiên cứu:</label>
+                {{ form.student_limit }}
+            </div>
+
+            <div class="form-group">
+                <label for="outline_file">File giới thiệu chi tiết (Word/PDF):</label>
+                {{ form.outline_file }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Tạo đề tài </button>
+            <a href="{% url 'lecturers:lecturers' %}" class="btn btn-secondary"> Quay lại trang chủ   </a>  <!-- Link quay về trang chủ giảng viên -->
+        
+        </form>
+        
+        
+    </div>
+</body>
+</html>

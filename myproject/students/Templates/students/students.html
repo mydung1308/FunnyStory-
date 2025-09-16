@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Lecturers</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+        <style>
+            /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: 'Arial', sans-serif; /* Clean font */
+            background-color: #f0f8ff; /* Light background color */
+            color: #333; /* Text color */
+            padding: 20px; /* Padding for body */
+        }
+
+        /* Header styling */
+        h1 {
+            text-align: center; /* Center align */
+            margin-bottom: 70px; /* Space below header */
+            color: #0056b3; /* Header color */
+            font-size: 2.5em; /* Header size */
+        }
+
+        /* Link styling */
+        a {
+            display: block; /* Make links block elements */
+            padding: 15px; /* Inner padding for the links */
+            margin: 10px 0; /* Space between links */
+            border-radius: 5px; /* Rounded corners */
+            text-decoration: none; /* No underline */
+            color: #007bff; /* Link color */
+            font-size: 1.7em; /* Font size */
+            text-align: center; /* Center align text */
+            transition:  transform 0.5s; /* Smooth transitions */
+        }
+
+        /* Link hover effects */
+        a:hover {
+            transform: translateY(-3px); /* Lift effect on hover */
+            color: #0056b3;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em; /* Smaller header size for mobile */
+            }
+            a {
+                font-size: 1em; /* Smaller font size for links */
+            }
+        }
+        
+            
+            
+        </style>
+    </head>
+    <body>
+       
+        
+        <h1> TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHỆ CẦN THƠ </h1>
+        <a href="{% url 'students:register_topic_list' %}">Đăng ký đề tài nghiên cứu khoa học</a>
+        <br>
+        <!-- students/students.html -->
+        <a href="{% url 'students:registered_topics' %}">Xem đề tài nghiên cứu khoa học đã đăng ký</a>
+        <br>
+        <a href="{% url 'students:submit_report' %}">Nộp bài báo cáo nghiên cứu khoa học </a>
+        <br>
+        <!-- Add this to your homepage template -->
+        <a href="{% url 'students:view_report' %}">Xem thông tin Báo cáo đề tài khoa học đã nộp</a><br>
+        <a href="{% url 'students:view_report_results' %}">Xem kết quả Báo cáo đề tài Nghiên cứu Khoa học</a><br>
+        <a href="{% url 'students:export_student_info_to_excel' %}">Xuất thông tin Sinh Viên ra Excel</a>
+
+
+    </body>
+</html>

@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả đánh giá báo cáo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; /* Light blue background */
+            padding: 20px;
+        }
+
+        h1 {
+            color: #0056b3; /* A more vibrant blue for the title */
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 40px; /* Increase font size */
+            border-bottom: 2px solid #0056b3; /* Underline with a border */
+            padding-bottom: 10px; /* Space below title */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto; /* Center table */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+
+        th, td {
+            border: 1px solid #0056b3; /* Blue border for table cells */
+            padding: 12px; /* Increased padding for better spacing */
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff ; /* Light blue background for headers */
+            color: white ; /* Blue text for headers */
+            font-weight: bold;
+        }
+
+        td {
+            background-color: #ffffff; /* White background for table cells */
+            color: #333; /* Dark text color */
+        }
+
+        a {
+            color: #0056b3; /* Link color */
+            text-decoration: none; /* Remove underline */
+            font-weight: bold; /* Bold links */
+        }
+
+        a:hover {
+            text-decoration: underline; /* Underline on hover */
+        }
+
+        p {
+            text-align: center; /* Center text for no evaluation message */
+            color: #666; /* Gray color for message */
+        }
+
+        .generate-pdf {
+            text-align: left;
+            margin-top: 20px; /* Space above PDF link */
+        }
+
+        .generate-pdf a {
+            background-color: #0056b3; /* Button background */
+            color: #ffffff; /* Button text color */
+            padding: 10px 20px; /* Padding for button */
+            border-radius: 5px; /* Rounded corners */
+            transition: background-color 0.3s; /* Smooth transition */
+            text-decoration: none; /* Remove underline */
+        }
+
+        .generate-pdf a:hover {
+            background-color: #004494; /* Darker blue on hover */
+        }
+    </style>
+</head>
+<body>
+
+<h1>Kết quả đánh giá báo cáo đề tài nghiên cứu khoa học</h1>
+
+{% if evaluations %}
+    <table>
+        <thead>
+            <tr>
+                <th>Mã đề tài</th>
+                <th>Tên đề tài</th>
+                <th>Mã sinh viên</th>
+                <th>Tên sinh viên</th>
+                <th>File báo cáo</th>
+                <th>Điểm số</th>
+                <th>Đánh giá</th>
+                <th>Ngày nộp báo cáo</th>
+                <th>Kinh phí</th>
+                <th>Ngày chấm điểm</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for evaluation in evaluations %}
+                {% for registration in evaluation.topic_code.studentregistration_set.all %}
+                <tr>
+                    {% if forloop.first %}
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.topic_code.topic_code }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.topic_code.topic_name }}</td>
+                    {% endif %}
+                        <td>{{ registration.student_code.student_code }}</td>
+                        <td>{{ registration.student_code.student_name }}</td>
+                    {% if forloop.first %}
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">
+                            <a href="{{ evaluation.submission_file.url }}">Tải về</a>
+                        </td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.grade }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.comments }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.student_submission_date }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.cost }}</td>
+                        <td rowspan="{{ evaluation.topic_code.studentregistration_set.count }}">{{ evaluation.lecturer_grade_submission }}</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Không có báo cáo nào đã được chấm điểm.</p>
+
+{% endif %}
+    <div class="generate-pdf">
+        <a href="{% url 'lecturers:generate_pdf' %}"> In ra PDF </a>
+    </div>
+
+
+</body>
+</html>

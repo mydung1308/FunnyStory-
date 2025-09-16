@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách đề tài đã tạo</title>
+    <style>
+        @font-face {
+            font-family: 'DejaVu Sans';
+            src: url('{% static "lecturers/fonts/dejavu-sans-webfont.eot" %}'); /* IE9 Compat Modes */
+            src: url('{% static "lecturers/fonts/dejavu-sans-webfont.eot?#iefix" %}') format('embedded-opentype'), /* IE6-IE8 */
+                 url('{% static "lecturers/fonts/dejavu-sans-webfont.woff2" %}') format('woff2'), /* Super Modern Browsers */
+                 url('{% static "lecturers/fonts/dejavu-sans-webfont.woff" %}') format('woff'); /* Modern Browsers */
+        }
+
+
+        body {
+            font-family:  Arial, sans-serif;
+            margin: 20px;
+            background-color:  #f0f8ff;;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            font-size: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .topic {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .student-info {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+            margin-bottom: 10px;
+        }
+        a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: #0056b3;">Danh sách đề tài Nghiên cứu Khoa học đã tạo</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tên đề tài</th>
+                <th>Mã đề tài</th>
+                <th>Ngày tạo</th>
+                <th>Ngày bắt đầu</th>
+                <th>Ngày kết thúc</th>
+                <th>Số lượng sinh viên tham gia</th>
+                <th>Đề cương</th>
+                <th>Sinh viên đã đăng ký</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for topic in topics %}
+                <tr>
+                    <td>{{ topic.topic_name }}</td>
+                    <td>{{ topic.topic_code }}</td>
+                    <td>{{ topic.created_date }}</td>
+                    <td>{{ topic.start_date }}</td>
+                    <td>{{ topic.end_date }}</td>
+                    <td>{{ topic.student_limit }}</td>
+                    <td><a href="{{ topic.outline_file.url }}">Tải về</a></td>
+                    <td>
+                        <ul>
+                            {% for registration in topic.studentregistration_set.all %}
+                                <li>
+                                    Tên Sinh viên: {{ registration.student_code.student_name }}<br>
+                                    Mã số sinh viên: {{ registration.student_code.student_code }}<br>
+                                    Email: {{ registration.student_code.student_email }}<br>
+                                    Số điện thoại: {{ registration.student_code.student_phone_number }}
+                                </li>
+                            {% empty %}
+                                <li>Chưa có sinh viên nào đăng ký</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="8">Chưa có đề tài nào được tạo.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'lecturers:export_research_topic_info_to_excel' %}" style="text-decoration: none; display: inline-block; padding: 10px 20px;margin-top: 10px; background-color: #007BFF; color: white; border-radius: 5px;">  Xuất File Excel  </a>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Lecturers</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+        <style>
+            /* Reset default styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff; /* Soft light background */
+            color: #333; /* Dark text */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        /* Header styling */
+        h1 {
+            color: #2c3e50; /* Darker blue-gray for header */
+            font-size: 2.7em;
+            margin-bottom: 30px;
+            font-weight: 600; /* Semi-bold */
+            text-align: center;
+        }
+
+        /* Container for main content */
+        .container {
+            max-width: 800px; /* Limiting width for better readability */
+            width: 100%;
+            padding: 30px;
+            background-color: #ffffff; /* White background for the container */
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Search form styling */
+        form {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center; /* Center the form elements */
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            width: 450px;
+            border: 2px solid #007bff; /* Blue border */
+            border-radius: 5px;
+            font-size: 1em;
+            color: #495057;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #0056b3; /* Darker blue border on focus */
+            box-shadow: 0 0 5px rgba(0, 91, 187, 0.5); /* Blue glow on focus */
+        }
+
+        /* Button styling */
+            button[type="submit"] {
+            padding: 12px 20px;
+            background-color: #007bff; /* Primary blue */
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            font-size: 1em;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+            transform: translateY(-2px); /* Slight lift effect */
+        }
+
+        /* Link styling */
+        p a {
+            display: block;
+            margin: 20px 0; /* Increased margin for links */
+            color: #007bff; /* Bright blue for links */
+            font-size: 1.7em; /* Slightly larger font size for links */
+            text-decoration: none;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        p a:hover {
+            color:  #003d73; /* Darker blue on hover */
+            transform: translateY(-3px); /* Lift effect on hover */
+        }
+
+        /* Footer styling (if needed) */
+        footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        /* Responsive styling */
+        @media (max-width: 768px) {
+        body {
+            padding: 20px; /* Less padding on small screens */
+        }
+
+        h1 {
+            font-size: 2em; /* Smaller header on mobile */
+        }
+
+        input[type="text"], button[type="submit"] {
+            width: 100%; /* Full-width input and button on small screens */
+        }
+
+        p a {
+            font-size: 1em; /* Smaller link font size on mobile */
+       }
+    }
+
+            
+        </style>
+    </head>
+    <body>
+        
+        <h1> TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHỆ CẦN THƠ </h1>
+
+        <!-- Thanh tìm kiếm -->
+        <form method="GET" action="{% url 'lecturers:search_topics' %}">
+            <input type="text" name="q" placeholder="Nhập từ khóa để tìm kiếm">
+            <button type="submit">Tìm kiếm</button>
+        </form>
+
+        <p> <a href="{% url 'lecturers:create_research_topic' %}">Đăng ký đề tài nghiên cứu Khoa học </a><br>
+            <a href="{% url 'lecturers:view_created_topics' %}">Xem đề tài nghiên cứu đã tạo</a><br>
+            <a href="{% url 'lecturers:grade_report_list' %}">Đánh giá báo cáo Đề tài Nghiên cứu Khoa Học</a><br>
+            <a href="{% url 'lecturers:view_evaluation_results' %}">Xem kết quả đánh giá nghiên cứu khoa học</a><br>
+            <a href="{% url 'lecturers:export_lecturer_info_to_excel' %}">Xuất thông tin giảng viên ra Excel</a>
+
+        </p>
+    </body>
+</html>

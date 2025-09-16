@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Lecturers</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="" href="">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f8ff;
+                margin: 0;
+                padding: 20px;
+            }
+            
+            h1 {
+                text-align: center;
+                color: #0056b3; /* Dark blue for the title */
+            }
+            
+            form {
+                background-color: #fff; /* White background for the form */
+                padding: 20px;
+                border-radius: 5px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                max-width: 600px; /* Max width of the form */
+                margin: auto; /* Center the form */
+                
+            }
+            
+            form div {
+                margin-bottom: 20px; /* Space between fields */
+            }
+            
+            form label {
+                color: #007bff; /* Dark blue for labels */
+                display: block; /* Each label on a new line */
+                margin-bottom: 5px; /* Space between label and input */
+                font-size: 20px;
+            }
+            
+            p{
+                font-size: 20px;
+            }
+            strong {
+                font-size: 20px;
+                color: #007bff;
+                margin-bottom: 10px;
+            }
+            
+            form input[type="text"],
+            form input[type="number"],
+            form textarea {
+                width: calc(100% - 20px); /* Full width minus padding */
+                padding: 10px; /* Padding inside input fields */
+                border: 1px solid #ccc; /* Light grey border */
+                border-radius: 4px; /* Rounded corners */
+                background-color: #fff; /* White background for input fields */
+                color: #333; /* Dark text for input fields */
+                font-size: 19px;
+            }
+            
+            form input[type="number"] {
+                width: calc(100% - 20px); /* Ensure number fields are also full width */
+            }
+            
+            form button {
+                background-color: #007bff;/* Blue button */
+                color: white; /* White text on button */
+                padding: 10px 15px; /* Button padding */
+                border: none; /* No border */
+                border-radius: 4px; /* Rounded corners for the button */
+                cursor: pointer; /* Pointer on hover */
+                font-size: 16px; /* Font size for button */
+                width: 100%; /* Full width for the button */
+                font-size:20px;
+            }
+            
+            form button:hover {
+                background-color: #004494; /* Darker blue on hover */
+            }
+            
+            .back-button {
+                display: inline-block;
+                margin-top: 20px;
+                padding: 10px 15px;
+                background-color: #0056b3; /* Blue background */
+                color: white; /* White text */
+                text-decoration: none; /* No underline */
+                border-radius: 5px; /* Rounded corners */
+                text-align: center; /* Center the text */
+                font-size:15px;
+            }
+            
+            .back-button:hover {
+                background-color: #004494; /* Darker blue on hover */
+            }
+
+            a{
+                color: red;
+                text-decoration: none;
+            }
+            
+        </style>
+    </head>
+    <body>
+        <form method="post">
+            {% csrf_token %}
+            
+            <h1>{{ evaluation.topic_code.topic_name }}</h1>
+            
+            <p><strong>Mã đề tài:</strong> {{ topic.topic_code }}</p>
+            <p><strong>Tên đề tài:</strong> {{ topic.topic_name }}</p>
+        
+            {% for registration in topic.studentregistration_set.all %}
+                <p><strong>Mã Sinh viên:</strong> {{ registration.student_code.student_code }}</p>
+                <p><strong>Tên Sinh viên:</strong> {{ registration.student_code.student_name }}</p>
+                <p><strong>File báo cáo:</strong> <a href="{{ evaluation.submission_file.url }}">Tải về</a></p>
+                <p><strong>Kinh phí thực hiện:</strong> {{ evaluation.cost }}</p>
+                <p><strong>Ngày nộp báo cáo:</strong> {{ evaluation.student_submission_date }}</p>
+            {% endfor %}
+        
+            <div>
+                <label for="{{ form.grade.id_for_label }}"><strong>Điểm số :</label>
+                {{ form.grade }}
+            </div>
+            <div>
+                <label for="{{ form.comments.id_for_label }}"><strong>Đánh giá:</label>
+                {{ form.comments }}
+            </div>
+        
+            <button type="submit">Nộp điểm</button>
+        </form>
+        
+        <a class="back-button" href="{% url 'lecturers:lecturers' %}">Quay về trang chủ</a>
+        
+    </body>
+</html>

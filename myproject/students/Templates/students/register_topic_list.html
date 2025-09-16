@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách đề tài nghiên cứu</title>
+    <style>
+        /* Reset default styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: 'Arial', sans-serif; /* Clean font */
+            background-color:  #f0f8ff; /* Light background color */
+            color: #333; /* Text color */
+            padding: 20px; /* Inner padding */
+        }
+
+        /* Header styling */
+        h1 {
+            color: #0056b3; /* Blue color for the header */
+            font-size: 2.5em; /* Size of the header */
+            margin-bottom: 20px; /* Space below header */
+            text-align: center; /* Centering header */
+        }
+
+        /* List styling */
+        ul {
+            list-style-type: none; /* Remove default list style */
+            padding: 0; /* Remove padding */
+        }
+
+        li {
+            margin-bottom: 15px; /* Space between items */
+        }
+
+        /* Link card styling */
+        .topic-link {
+            display: block; /* Make the link a block for full clickable area */
+            padding: 15px; /* Inner padding for the card */
+            background-color: #ffffff; /* White background for cards */
+            border: 1px solid #dee2e6; /* Border for the card */
+            border-radius: 5px; /* Slightly rounded corners */
+            transition: transform 0.3s, box-shadow 0.3s; /* Smooth transition for hover effect */
+            text-decoration: none; /* No underline */
+            color: #333; /* Text color */
+        }
+
+        /* Hover effects */
+        .topic-link:hover {
+            transform: translateY(-2px); /* Lift effect on hover */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Shadow on hover */
+            background-color: #e9ecef; /* Light gray background on hover */
+        }
+
+        /* Title styling */
+        .topic-title {
+            font-size: 1.4em; /* Larger font for title */
+            font-weight: bold; /* Bold title */
+            color: #007bff; /* Blue color for title */
+        }
+
+        /* Lecturer styling */
+        .topic-lecturer {
+            font-size: 1.1em; /* Smaller font for lecturer */
+            color: #555; /* Lighter color for the lecturer */
+        }
+    </style>
+</head>
+<body>
+    <h1>Danh sách đề tài nghiên cứu</h1>
+    <ul>
+        {% for topic in topics %}
+            <li>
+                <a href="{% url 'students:topic_detail' topic.topic_code %}" class="topic-link">
+                    <span class="topic-title">Tên đề tài: {{ topic.topic_name }}</span><br>
+                    <span class="topic-lecturer">Giảng viên: {{ topic.lecturer_code.lecturer_name }}</span>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

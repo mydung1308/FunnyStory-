@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Lecturers</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="" href="">
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color:  #f0f8ff; /* Light background for better readability */
+                margin: 0;
+                padding: 20px;
+            }
+    
+            h1 {
+                color: #0056b3; /* Title color */
+                text-align: center; /* Center the title */
+                margin-bottom: 30px; /* Space below the title */
+                font-size: 40px;
+            }
+    
+            ul {
+                list-style-type: none; /* Remove default list styling */
+                padding: 0; /* Remove padding from the list */
+            }
+    
+            li {
+                background-color: #ffffff; /* White background for each item */
+                border-radius: 8px; /* Rounded corners */
+                margin-bottom: 15px; /* Space between items */
+                padding: 15px; /* Space inside each item */
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow effect */
+                transition: background-color 0.3s; /* Transition effect on hover */
+            }
+    
+            li:hover {
+                background-color: #e9f7fe; /* Light blue background on hover */
+            }
+    
+            a {
+                text-decoration: none; /* Remove underline from links */
+                color: #333; /* Dark text color */
+            }
+    
+            .topic-name {
+                font-weight: bold; /* Bold for topic name */
+                color: #007bff; /* Blue color for topic name */
+                font-size: 1.4em; /* Slightly larger font size */
+            }
+    
+            .topic-code {
+                color: #0056b3; /* Darker color for topic code */
+                font-size: 0.9em; /* Smaller font size */
+            }
+    
+            p {
+                text-align: center; /* Center text for empty message */
+                color: #888; /* Gray color for empty message */
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Danh sách Báo cáo Đề tài Nghiên cứu Khoa Học</h1>
+        {% for topic in topics %}
+        <li>
+           
+            <ul>
+                    <li>
+                        <a href="{% url 'lecturers:grade_report_detail' topic.topic_code  %}">
+                            
+                            <span class="topic-name">Tên đề tài: ({{ topic.topic_name }})</span><br>
+                            <span class="topic-code">Mã đề tài: ({{ topic.topic_code }})</span>
+                        </a>                   
+                    </li>
+            </ul>
+        </li>
+        {% empty %}
+        <p>Không có đề tài nào cần chấm điểm.</p>
+        
+        {% endfor %}
+        
+    </body>
+</html>
